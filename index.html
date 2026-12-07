@@ -1,0 +1,2843 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI 课堂手记</title>
+  <style>
+    :root {
+      --bg: #f3f0e8;
+      --surface: #fffdf8;
+      --surface-2: #ebe7dc;
+      --surface-3: #f7f4ed;
+      --ink: #17343b;
+      --muted: #65736f;
+      --border: #d8d3c7;
+      --border-strong: #b9c7c4;
+      --teal: #0f6f68;
+      --teal-strong: #0a534f;
+      --teal-soft: #dff1ed;
+      --amber: #e7a93e;
+      --amber-soft: #f9edcf;
+      --coral: #c55c4a;
+      --coral-soft: #f7e3de;
+      --blue: #4d76a8;
+      --blue-soft: #e5edf8;
+      --purple: #7d65a8;
+      --purple-soft: #eee8f7;
+      --green: #4d7b58;
+      --green-soft: #e7f1e8;
+      --shadow: 0 18px 60px rgba(31, 51, 53, .09);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --sidebar: #123f42;
+      --sidebar-2: #0c3437;
+      --sidebar-ink: #f4f7f2;
+      --sidebar-muted: #b8ccc8;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111817;
+      --surface: #17201f;
+      --surface-2: #202c2a;
+      --surface-3: #1b2524;
+      --ink: #eef4ef;
+      --muted: #a4b3ad;
+      --border: #30403d;
+      --border-strong: #425550;
+      --teal: #67c8ba;
+      --teal-strong: #8bdacd;
+      --teal-soft: #193b38;
+      --amber: #efbc60;
+      --amber-soft: #3b3020;
+      --coral: #ee8b77;
+      --coral-soft: #3d2522;
+      --blue: #8db5ea;
+      --blue-soft: #202f45;
+      --purple: #bda8e7;
+      --purple-soft: #302941;
+      --green: #92c59a;
+      --green-soft: #23372a;
+      --shadow: 0 18px 60px rgba(0, 0, 0, .3);
+      --sidebar: #0c2c2e;
+      --sidebar-2: #091f21;
+      --sidebar-ink: #f4f7f2;
+      --sidebar-muted: #a9c2bd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      font-size: 16px;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 5%, rgba(231, 169, 62, .14), transparent 26rem),
+        radial-gradient(circle at 88% 12%, rgba(15, 111, 104, .1), transparent 31rem),
+        var(--bg);
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button,
+    label[for],
+    input[type="checkbox"] {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--teal) 36%, transparent);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr) 314px;
+      gap: 18px;
+      width: min(1540px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .sidebar,
+    .inspector {
+      align-self: start;
+      position: sticky;
+      top: 18px;
+      height: calc(100vh - 36px);
+      overflow: hidden;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      color: var(--sidebar-ink);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, .075), transparent 38%),
+        linear-gradient(180deg, var(--sidebar), var(--sidebar-2));
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      padding: 24px 22px 18px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .brand-icon {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      color: #17343b;
+      background: var(--amber);
+      border-radius: 12px 12px 12px 4px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .15);
+    }
+
+    .brand-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 8px;
+      color: var(--sidebar-muted);
+      font-size: .76rem;
+      line-height: 1.55;
+    }
+
+    .sidebar-actions {
+      display: grid;
+      gap: 9px;
+      padding: 0 14px 17px;
+    }
+
+    .new-session {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 14px;
+      color: #17343b;
+      font-weight: 700;
+      background: var(--amber);
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .18s ease, filter .18s ease;
+    }
+
+    .new-session:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .new-session svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .sidebar-summary {
+      display: flex;
+      gap: 8px;
+      margin: 0 14px 15px;
+      padding: 11px 13px;
+      color: var(--sidebar-muted);
+      font-size: .76rem;
+      background: rgba(255, 255, 255, .055);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 12px;
+    }
+
+    .sidebar-summary b {
+      color: var(--sidebar-ink);
+      font-size: .9rem;
+    }
+
+    .sidebar-summary span {
+      flex: 1;
+    }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 22px 8px;
+      color: var(--sidebar-muted);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .session-list {
+      display: grid;
+      gap: 6px;
+      min-height: 0;
+      padding: 0 10px;
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,.16) transparent;
+    }
+
+    .session-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 28px;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+      color: var(--sidebar-muted);
+      background: transparent;
+      border: 0;
+      border-radius: 13px;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    .session-item:hover {
+      color: var(--sidebar-ink);
+      background: rgba(255, 255, 255, .055);
+    }
+
+    .session-item.is-active {
+      color: var(--sidebar-ink);
+      background: rgba(255, 255, 255, .105);
+    }
+
+    .session-select {
+      min-width: 0;
+      padding: 11px 4px 11px 11px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .session-select strong {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow: hidden;
+      color: currentColor;
+      font-size: .84rem;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      flex: 0 0 auto;
+      width: 7px;
+      height: 7px;
+      background: rgba(255, 255, 255, .28);
+      border-radius: 999px;
+    }
+
+    .status-dot.is-ready {
+      background: var(--amber);
+      box-shadow: 0 0 0 4px rgba(231, 169, 62, .12);
+    }
+
+    .session-select small {
+      display: flex;
+      gap: 7px;
+      margin-top: 5px;
+      color: var(--sidebar-muted);
+      font-size: .7rem;
+    }
+
+    .delete-session {
+      display: grid;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+      color: transparent;
+      background: transparent;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .session-item:hover .delete-session,
+    .delete-session:focus-visible {
+      color: var(--sidebar-muted);
+    }
+
+    .delete-session:hover {
+      color: #ffb9a9 !important;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .delete-session svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .sidebar-footer {
+      display: grid;
+      grid-template-columns: 1fr 44px;
+      gap: 8px;
+      margin-top: auto;
+      padding: 14px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .settings-button,
+    .theme-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      color: var(--sidebar-muted);
+      background: rgba(255, 255, 255, .055);
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .settings-button:hover,
+    .theme-button:hover {
+      color: var(--sidebar-ink);
+      background: rgba(255, 255, 255, .085);
+    }
+
+    .settings-button svg,
+    .theme-button svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .workspace {
+      min-width: 0;
+      padding: 4px 0 30px;
+    }
+
+    .editor-card,
+    .session-header,
+    .composer,
+    .timeline-section,
+    .topbar > div:first-child {
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 2px 2px 17px;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--teal);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.3rem);
+      line-height: 1.18;
+      letter-spacing: -.035em;
+    }
+
+    .topbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 14px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .topbar-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .topbar-meta svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .toolbar .button {
+      min-width: 0;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 39px;
+      padding: 9px 13px;
+      color: var(--ink);
+      font-size: .82rem;
+      font-weight: 650;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: 0 2px 8px rgba(25, 43, 44, .035);
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    .button:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .button svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+    }
+
+    .button-primary {
+      color: #fff;
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .button-primary:hover {
+      background: var(--teal-strong);
+      border-color: var(--teal-strong);
+    }
+
+    .button:disabled {
+      cursor: wait;
+      opacity: .65;
+      transform: none;
+    }
+
+    .file-trigger {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .file-trigger input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .editor-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .session-header {
+      padding: 24px 26px 20px;
+      background:
+        linear-gradient(115deg, color-mix(in srgb, var(--teal-soft) 58%, transparent), transparent 50%),
+        var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .section-title > div {
+      min-width: 0;
+    }
+
+    .section-title h2,
+    .panel-heading h2 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+    }
+
+    .section-title p,
+    .panel-heading p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .76rem;
+      line-height: 1.5;
+    }
+
+    .save-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    .save-indicator::before {
+      width: 7px;
+      height: 7px;
+      content: "";
+      background: var(--green);
+      border-radius: 999px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 112px 160px minmax(160px, 1fr);
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .meta-grid .wide {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field > span {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 650;
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      color: var(--ink);
+      background: color-mix(in srgb, var(--surface) 82%, var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    .input,
+    .select {
+      min-width: 0;
+      height: 39px;
+      padding: 8px 10px;
+    }
+
+    .textarea {
+      min-width: 0;
+      min-height: 94px;
+      padding: 11px 12px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .input:hover,
+    .textarea:hover,
+    .select:hover {
+      border-color: var(--border-strong);
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      background: var(--surface);
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 11%, transparent);
+      outline: 0;
+    }
+
+    .composer {
+      padding: 23px 26px 12px;
+    }
+
+    .type-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 13px 0 11px;
+    }
+
+    .type-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 6px 11px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 650;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .type-chip::before {
+      width: 7px;
+      height: 7px;
+      content: "";
+      background: var(--chip-color, var(--teal));
+      border-radius: 999px;
+    }
+
+    .type-chip[aria-pressed="true"] {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--chip-color, var(--teal)) 13%, var(--surface));
+      border-color: color-mix(in srgb, var(--chip-color, var(--teal)) 48%, var(--border));
+    }
+
+    .composer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .keyboard-hint {
+      color: var(--muted);
+      font-size: .7rem;
+    }
+
+    kbd {
+      padding: 2px 5px;
+      color: var(--muted);
+      font: inherit;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-bottom-color: var(--border-strong);
+      border-radius: 5px;
+    }
+
+    .add-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 39px;
+      padding: 8px 15px;
+      color: var(--surface);
+      font-weight: 700;
+      background: var(--ink);
+      border: 0;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    [data-theme="dark"] .add-note {
+      color: #102220;
+      background: var(--teal);
+    }
+
+    .add-note svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .timeline-section {
+      padding: 15px 26px 28px;
+    }
+
+    .timeline-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-top: 4px;
+    }
+
+    .timeline-heading strong {
+      font-size: .85rem;
+    }
+
+    .timeline-heading span {
+      color: var(--muted);
+      font-size: .74rem;
+    }
+
+    .notes-list {
+      position: relative;
+      display: grid;
+      gap: 10px;
+    }
+
+    .notes-list::before {
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 8px;
+      width: 1px;
+      content: "";
+      background: var(--border);
+    }
+
+    .empty-notes {
+      position: relative;
+      display: grid;
+      min-height: 184px;
+      place-items: center;
+      padding: 28px;
+      color: var(--muted);
+      text-align: center;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 27px,
+          color-mix(in srgb, var(--border) 55%, transparent) 28px
+        );
+      border-radius: 15px;
+    }
+
+    .empty-notes strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink);
+      font-size: .9rem;
+    }
+
+    .empty-notes p {
+      max-width: 33ch;
+      margin: 0;
+      font-size: .77rem;
+      line-height: 1.65;
+    }
+
+    .note-item {
+      --note-color: var(--teal);
+      position: relative;
+      display: grid;
+      grid-template-columns: 17px minmax(0, 1fr);
+      gap: 11px;
+      padding: 14px 15px 14px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(31, 51, 53, .035);
+      animation: note-in .2s ease both;
+    }
+
+    @keyframes note-in {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+    }
+
+    .note-item::before {
+      grid-column: 1;
+      width: 9px;
+      height: 9px;
+      margin: 7px 0 0 4px;
+      content: "";
+      background: var(--note-color);
+      border: 3px solid var(--surface);
+      border-radius: 999px;
+      box-shadow: 0 0 0 1px var(--note-color);
+    }
+
+    .note-body {
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .note-type {
+      display: inline-flex;
+      align-items: center;
+      min-height: 23px;
+      padding: 3px 8px;
+      color: color-mix(in srgb, var(--note-color) 83%, var(--ink));
+      font-size: .68rem;
+      font-weight: 750;
+      background: color-mix(in srgb, var(--note-color) 11%, var(--surface));
+      border-radius: 999px;
+    }
+
+    .note-time {
+      color: var(--muted);
+      font-size: .7rem;
+    }
+
+    .note-delete {
+      display: grid;
+      width: 26px;
+      height: 26px;
+      margin-left: auto;
+      place-items: center;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity .16s ease, background .16s ease;
+    }
+
+    .note-item:hover .note-delete,
+    .note-delete:focus-visible {
+      opacity: 1;
+    }
+
+    .note-delete:hover {
+      color: var(--coral);
+      background: var(--coral-soft);
+    }
+
+    .note-delete svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .note-content {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: .88rem;
+      line-height: 1.72;
+      white-space: pre-wrap;
+    }
+
+    .inspector {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .panel {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 34px rgba(31, 51, 53, .05);
+    }
+
+    .panel-heading {
+      margin-bottom: 14px;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-value {
+      color: var(--teal);
+      font-size: 1.72rem;
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+
+    .progress-value small {
+      margin-left: 3px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border-radius: 999px;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: var(--teal);
+      border-radius: inherit;
+      transition: width .3s ease;
+    }
+
+    .progress-note {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.5;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 2px;
+    }
+
+    .check-row {
+      display: grid;
+      grid-template-columns: 19px minmax(0, 1fr);
+      gap: 9px;
+      align-items: start;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      width: 17px;
+      height: 17px;
+      margin: 2px 0 0;
+      accent-color: var(--teal);
+    }
+
+    .check-copy {
+      min-width: 0;
+    }
+
+    .check-copy strong {
+      display: block;
+      font-size: .79rem;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+
+    .check-copy span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .68rem;
+      line-height: 1.45;
+    }
+
+    .check-row:has(input:checked) .check-copy strong {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-color: color-mix(in srgb, var(--muted) 45%, transparent);
+    }
+
+    .package-files {
+      display: grid;
+      gap: 10px;
+    }
+
+    .file-picker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 76px;
+      padding: 13px;
+      color: var(--muted);
+      font-size: .75rem;
+      text-align: center;
+      background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        repeating-linear-gradient(90deg, var(--border-strong) 0 7px, transparent 7px 12px) border-box;
+      border: 1px dashed transparent;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+
+    .file-picker:hover {
+      color: var(--teal);
+    }
+
+    .file-picker input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .selected-files {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: .7rem;
+      line-height: 1.55;
+    }
+
+    .selected-files li {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hint {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: .68rem;
+      line-height: 1.5;
+    }
+
+    .submission-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    .mini-button {
+      min-height: 33px;
+      padding: 6px 10px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 650;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .mini-button:hover {
+      color: var(--teal);
+      border-color: var(--border-strong);
+    }
+
+    .export-card {
+      position: relative;
+      overflow: hidden;
+      color: #f6fbf8;
+      background:
+        radial-gradient(circle at 100% 0, rgba(231, 169, 62, .32), transparent 12rem),
+        linear-gradient(145deg, #174d4d, #0e393b);
+      border: 0;
+    }
+
+    .export-card .panel-heading p {
+      color: #bcd0cc;
+    }
+
+    .export-card .button-primary {
+      width: 100%;
+      color: #172d2e;
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .export-card .button-primary:hover {
+      background: #f1bc5e;
+      border-color: #f1bc5e;
+    }
+
+    dialog {
+      width: min(520px, calc(100vw - 28px));
+      padding: 0;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 30px 100px rgba(0, 0, 0, .34);
+    }
+
+    dialog::backdrop {
+      background: rgba(7, 24, 25, .52);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 22px 0;
+    }
+
+    .dialog-header h2 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .dialog-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: .76rem;
+      line-height: 1.55;
+    }
+
+    .dialog-close {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      color: var(--muted);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .dialog-close svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .dialog-body {
+      display: grid;
+      gap: 13px;
+      padding: 20px 22px;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 0 22px 22px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 100;
+      max-width: min(390px, calc(100vw - 36px));
+      padding: 12px 15px;
+      color: var(--surface);
+      font-size: .78rem;
+      line-height: 1.45;
+      background: var(--ink);
+      border-radius: 11px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+      opacity: 0;
+      transform: translateY(9px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .print-sheet {
+      display: none;
+    }
+
+    @media (max-width: 1180px) {
+      .app-shell {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+
+      .inspector {
+        position: static;
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        height: auto;
+        overflow: visible;
+      }
+
+      .inspector .export-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app-shell {
+        display: block;
+        padding: 10px;
+      }
+
+      .sidebar {
+        position: relative;
+        top: auto;
+        height: auto;
+        margin-bottom: 12px;
+        border-radius: 20px;
+      }
+
+      .brand {
+        padding: 18px 18px 12px;
+      }
+
+      .sidebar-actions {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .sidebar-summary {
+        display: none;
+      }
+
+      .session-list {
+        display: flex;
+        gap: 7px;
+        padding: 0 12px 14px;
+        overflow-x: auto;
+      }
+
+      .session-item {
+        flex: 0 0 170px;
+      }
+
+      .section-kicker {
+        margin-bottom: 6px;
+      }
+
+      .sidebar-footer {
+        display: none;
+      }
+
+      .workspace {
+        padding-top: 0;
+      }
+
+      .topbar {
+        display: block;
+        margin: 14px 3px 12px;
+      }
+
+      .toolbar {
+        justify-content: flex-start;
+        margin-top: 14px;
+      }
+
+      .toolbar .button {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 0;
+        padding-inline: 10px;
+        white-space: nowrap;
+      }
+
+      .editor-card {
+        border-radius: 20px;
+      }
+
+      .session-header,
+      .composer,
+      .timeline-section {
+        padding-right: 16px;
+        padding-left: 16px;
+      }
+
+      .meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .meta-grid .wide {
+        grid-column: 1 / -1;
+      }
+
+      .inspector {
+        display: grid;
+        grid-template-columns: 1fr;
+        margin-top: 12px;
+        overflow: visible;
+      }
+
+      .inspector .export-card {
+        grid-column: auto;
+      }
+
+      .composer-actions {
+        align-items: flex-end;
+      }
+
+      .keyboard-hint {
+        max-width: 14ch;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toolbar .button {
+        flex-basis: 100%;
+        width: 100%;
+      }
+
+      .section-title {
+        align-items: flex-start;
+      }
+
+      .save-indicator {
+        display: none;
+      }
+
+      .type-chip {
+        flex: 1 1 calc(33.333% - 7px);
+        justify-content: center;
+        padding-inline: 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 18mm;
+      }
+
+      html,
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+
+      body > *:not(.print-sheet) {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      }
+
+      .print-sheet h1 {
+        margin: 0 0 6px;
+        font-size: 24pt;
+      }
+
+      .print-sheet .print-subtitle {
+        margin: 0 0 22px;
+        color: #555;
+        font-size: 10pt;
+      }
+
+      .print-meta {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px 22px;
+        margin-bottom: 22px;
+        padding: 12px 0;
+        border-top: 1px solid #bbb;
+        border-bottom: 1px solid #bbb;
+        font-size: 9.5pt;
+      }
+
+      .print-sheet h2 {
+        margin: 20px 0 8px;
+        font-size: 13pt;
+      }
+
+      .print-note {
+        margin: 0 0 10px;
+        padding: 2px 0 8px 12px;
+        border-left: 3px solid #888;
+        page-break-inside: avoid;
+      }
+
+      .print-note small {
+        display: block;
+        margin-bottom: 4px;
+        color: #666;
+      }
+
+      .print-note p {
+        margin: 0;
+        font-size: 10.5pt;
+        line-height: 1.7;
+        white-space: pre-wrap;
+      }
+
+      .print-checks {
+        columns: 2;
+        column-gap: 24px;
+        padding: 0;
+        list-style: none;
+        font-size: 10pt;
+        line-height: 1.9;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="课程记录导航">
+      <div class="brand">
+        <div class="brand-mark">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4Z"/>
+              <path d="M8 4v16M11 8h4M11 12h4M11 16h2"/>
+            </svg>
+          </span>
+          <span>AI 课堂手记</span>
+        </div>
+        <small>随时记录，课后整理成包</small>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="new-session" id="newSessionBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          新建课堂记录
+        </button>
+      </div>
+
+      <div class="sidebar-summary" aria-label="课程统计">
+        <span><b id="sessionCount">0</b><br>次课程</span>
+        <span><b id="totalNoteCount">0</b><br>条笔记</span>
+        <span><b id="submittedCount">0</b><br>已提交</span>
+      </div>
+
+      <div class="section-kicker">
+        <span>我的课堂</span>
+        <span id="termLabel"></span>
+      </div>
+      <nav class="session-list" id="sessionList" aria-label="课堂记录列表"></nav>
+
+      <div class="sidebar-footer">
+        <button class="settings-button" id="settingsBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/>
+          </svg>
+          课程设置
+        </button>
+        <button class="theme-button" id="themeBtn" type="button" aria-label="切换深浅色">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5 8.5 8.5 0 1 0 20.5 14.6Z"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="courseEyebrow">人工智能基础操作</p>
+          <h1 id="currentTitle">第 1 次课</h1>
+          <p class="topbar-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>
+              </svg>
+              <span id="currentDate">未填写日期</span>
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 5h16M4 12h16M4 19h10"/>
+              </svg>
+              <span id="currentNoteCount">0 条记录</span>
+            </span>
+          </p>
+        </div>
+        <div class="toolbar">
+          <button class="button" id="printBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="7"/>
+            </svg>
+            打印 / PDF
+          </button>
+          <button class="button" id="backupBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>
+            </svg>
+            备份
+          </button>
+          <label class="button file-trigger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21V9m0 0-4 4m4-4 4 4M5 3h14"/>
+            </svg>
+            导入
+            <input id="importInput" type="file" accept="application/json,.json" aria-label="导入备份文件">
+          </label>
+          <button class="button button-primary" id="exportBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8"/>
+              <path d="M16 3v5h5M8 13h8M8 17h5"/>
+            </svg>
+            导出本次学习包
+          </button>
+        </div>
+      </header>
+
+      <section class="editor-card" aria-label="课堂记录编辑区">
+        <div class="session-header">
+          <div class="section-title">
+            <div>
+              <h2>课程信息</h2>
+              <p>这些信息会写入本次课的提交说明。</p>
+            </div>
+            <span class="save-indicator" id="saveIndicator">已自动保存</span>
+          </div>
+          <div class="meta-grid">
+            <label class="field">
+              <span>课次</span>
+              <input class="input" id="sessionNoInput" type="text" inputmode="numeric" placeholder="例如：1">
+            </label>
+            <label class="field">
+              <span>日期</span>
+              <input class="input" id="dateInput" type="date">
+            </label>
+            <label class="field">
+              <span>本节主题</span>
+              <input class="input" id="topicInput" type="text" placeholder="例如：提示词基础">
+            </label>
+            <label class="field wide">
+              <span>本节目标</span>
+              <input class="input" id="goalInput" type="text" placeholder="这节课结束时，我希望能够完成什么？">
+            </label>
+            <label class="field wide">
+              <span>工具与材料</span>
+              <input class="input" id="toolsInput" type="text" placeholder="例如：ChatGPT、示例图片、课堂练习文件">
+            </label>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="section-title">
+            <div>
+              <h2>快速记一笔</h2>
+              <p>选择类型后输入内容，笔记会按时间加入下方记录。</p>
+            </div>
+          </div>
+          <label class="field">
+            <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">笔记内容</span>
+            <textarea class="textarea" id="quickNoteInput" placeholder="记下一个知识点、操作步骤、提示词、作品文件或疑问……"></textarea>
+          </label>
+          <div class="type-row" id="typeRow" aria-label="笔记类型">
+            <button class="type-chip" type="button" data-type="knowledge" aria-pressed="true" style="--chip-color:var(--teal)">知识</button>
+            <button class="type-chip" type="button" data-type="operation" aria-pressed="false" style="--chip-color:var(--blue)">操作</button>
+            <button class="type-chip" type="button" data-type="prompt" aria-pressed="false" style="--chip-color:var(--purple)">提示词</button>
+            <button class="type-chip" type="button" data-type="file" aria-pressed="false" style="--chip-color:var(--amber)">作品文件</button>
+            <button class="type-chip" type="button" data-type="question" aria-pressed="false" style="--chip-color:var(--coral)">问题</button>
+            <button class="type-chip" type="button" data-type="todo" aria-pressed="false" style="--chip-color:var(--green)">待办</button>
+          </div>
+          <div class="composer-actions">
+            <span class="keyboard-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 快速添加</span>
+            <button class="add-note" id="addNoteBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              添加到笔记
+            </button>
+          </div>
+        </div>
+
+        <div class="timeline-section">
+          <div class="timeline-heading">
+            <strong>本次课堂记录</strong>
+            <span id="timelineCount">0 条</span>
+          </div>
+          <div class="notes-list" id="notesList" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="inspector" aria-label="提交准备">
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>提交准备度</h2>
+          <p>完成后即可整理成本次课学习包。</p>
+        </div>
+        <div class="progress-header">
+          <strong class="progress-value"><span id="readyCount">0</span><small>/ 6</small></strong>
+          <span class="mini-button" id="readyLabel" aria-live="polite">尚未开始</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="提交准备度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-note" id="progressNote">先补充课堂记录，再逐项整理文件。</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>课后清单</h2>
+          <p>勾选状态会自动保存。</p>
+        </div>
+        <div class="checklist">
+          <label class="check-row">
+            <input type="checkbox" data-check="notes">
+            <span class="check-copy"><strong>笔记已补齐</strong><span>主题、操作和关键提示词完整</span></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check="works">
+            <span class="check-copy"><strong>作品已保存</strong><span>课堂练习最终文件可正常打开</span></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check="screenshots">
+            <span class="check-copy"><strong>截图已整理</strong><span>保留关键步骤，不只有最终结果</span></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check="statement">
+            <span class="check-copy"><strong>提交说明已填写</strong><span>写清作品、工具和本人修改</span></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check="packed">
+            <span class="check-copy"><strong>学习包已整理</strong><span>相关文件放在同一个文件夹</span></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check="submitted">
+            <span class="check-copy"><strong>平台提交成功</strong><span>已保存回执或成功页面截图</span></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>提交记录</h2>
+          <p>提交后保留信息，便于查证。</p>
+        </div>
+        <div class="submission-grid">
+          <label class="field">
+            <span>提交平台</span>
+            <input class="input" id="platformInput" type="text" placeholder="例如：课堂平台 / 学习通">
+          </label>
+          <label class="field">
+            <span>提交时间</span>
+            <input class="input" id="submittedAtInput" type="datetime-local">
+          </label>
+          <label class="field">
+            <span>回执或截图位置</span>
+            <input class="input" id="receiptInput" type="text" placeholder="文件名、文件夹或回执编号">
+          </label>
+        </div>
+        <div class="mini-actions">
+          <button class="mini-button" id="copyStatementBtn" type="button">复制提交说明</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>本次学习包附件</h2>
+          <p>选择作品、截图和素材，一起写入 ZIP。</p>
+        </div>
+        <div class="package-files">
+          <label class="file-picker" for="packageFiles">
+            点击选择文件<br>可多选，附件只在本次导出时使用
+            <input id="packageFiles" type="file" multiple>
+          </label>
+          <ul class="selected-files" id="selectedFilesList" aria-live="polite"></ul>
+        </div>
+        <p class="hint">学习包还会自动包含课堂笔记、提交说明和检查清单。</p>
+      </section>
+
+      <section class="panel export-card">
+        <div class="panel-heading">
+          <h2>完成本次课</h2>
+          <p>生成包含笔记、说明和附件的 ZIP 学习包。</p>
+        </div>
+        <button class="button button-primary" id="exportInlineBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8"/>
+            <path d="M16 3v5h5M8 13h8M8 17h5"/>
+          </svg>
+          打包本次课
+        </button>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form id="settingsForm" method="dialog">
+      <div class="dialog-header">
+        <div>
+          <h2>课程设置</h2>
+          <p>这些信息用于页面标题和学习包命名。</p>
+        </div>
+        <button class="dialog-close" type="button" id="closeSettingsBtn" aria-label="关闭设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <label class="field">
+          <span>课程名称</span>
+          <input class="input" id="courseNameSetting" type="text" required>
+        </label>
+        <label class="field">
+          <span>姓名</span>
+          <input class="input" id="studentNameSetting" type="text" placeholder="用于学习包文件名">
+        </label>
+        <label class="field">
+          <span>学期</span>
+          <input class="input" id="termSetting" type="text" placeholder="例如：2026 秋">
+        </label>
+        <label class="field">
+          <span>默认提交平台</span>
+          <input class="input" id="platformSetting" type="text" placeholder="例如：学习通">
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button class="button" type="button" id="cancelSettingsBtn">取消</button>
+        <button class="button button-primary" type="submit">保存设置</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section class="print-sheet" id="printSheet" aria-hidden="true"></section>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "ai-class-notebook-v1";
+      const NOTE_TYPES = {
+        knowledge: { label: "知识", color: "var(--teal)" },
+        operation: { label: "操作", color: "var(--blue)" },
+        prompt: { label: "提示词", color: "var(--purple)" },
+        file: { label: "作品文件", color: "var(--amber)" },
+        question: { label: "问题", color: "var(--coral)" },
+        todo: { label: "待办", color: "var(--green)" }
+      };
+      const CHECK_LABELS = {
+        notes: "笔记已补齐",
+        works: "作品已保存",
+        screenshots: "截图已整理",
+        statement: "提交说明已填写",
+        packed: "学习包已整理",
+        submitted: "平台提交成功"
+      };
+
+      const byId = id => document.getElementById(id);
+      const els = {
+        sessionList: byId("sessionList"),
+        sessionCount: byId("sessionCount"),
+        totalNoteCount: byId("totalNoteCount"),
+        submittedCount: byId("submittedCount"),
+        termLabel: byId("termLabel"),
+        courseEyebrow: byId("courseEyebrow"),
+        currentTitle: byId("currentTitle"),
+        currentDate: byId("currentDate"),
+        currentNoteCount: byId("currentNoteCount"),
+        sessionNoInput: byId("sessionNoInput"),
+        dateInput: byId("dateInput"),
+        topicInput: byId("topicInput"),
+        goalInput: byId("goalInput"),
+        toolsInput: byId("toolsInput"),
+        quickNoteInput: byId("quickNoteInput"),
+        typeRow: byId("typeRow"),
+        addNoteBtn: byId("addNoteBtn"),
+        notesList: byId("notesList"),
+        timelineCount: byId("timelineCount"),
+        readyCount: byId("readyCount"),
+        readyLabel: byId("readyLabel"),
+        progressFill: byId("progressFill"),
+        progressTrack: document.querySelector(".progress-track"),
+        progressNote: byId("progressNote"),
+        platformInput: byId("platformInput"),
+        submittedAtInput: byId("submittedAtInput"),
+        receiptInput: byId("receiptInput"),
+        packageFiles: byId("packageFiles"),
+        selectedFilesList: byId("selectedFilesList"),
+        saveIndicator: byId("saveIndicator"),
+        toast: byId("toast"),
+        settingsDialog: byId("settingsDialog"),
+        settingsForm: byId("settingsForm"),
+        courseNameSetting: byId("courseNameSetting"),
+        studentNameSetting: byId("studentNameSetting"),
+        termSetting: byId("termSetting"),
+        platformSetting: byId("platformSetting"),
+        printSheet: byId("printSheet")
+      };
+
+      let storageAvailable = true;
+      let selectedType = "knowledge";
+      let saveTimer = null;
+      let toastTimer = null;
+      let state = loadState();
+      let currentId = state.currentId && state.sessions.some(item => item.id === state.currentId)
+        ? state.currentId
+        : state.sessions[0].id;
+
+      function localDateValue(date = new Date()) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function localTimeValue(date = new Date()) {
+        return date.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false });
+      }
+
+      function localDateTimeValue(date = new Date()) {
+        const hours = String(date.getHours()).padStart(2, "0");
+        const minutes = String(date.getMinutes()).padStart(2, "0");
+        return `${localDateValue(date)}T${hours}:${minutes}`;
+      }
+
+      function uid() {
+        return crypto.randomUUID
+          ? crypto.randomUUID()
+          : `id-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      }
+
+      function makeSession(number = 1) {
+        return {
+          id: uid(),
+          sessionNo: String(number).padStart(2, "0"),
+          date: localDateValue(),
+          topic: "",
+          goal: "",
+          tools: "",
+          notes: [],
+          checklist: {
+            notes: false,
+            works: false,
+            screenshots: false,
+            statement: false,
+            packed: false,
+            submitted: false
+          },
+          submission: {
+            platform: "",
+            submittedAt: "",
+            receipt: ""
+          },
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function normalizeSession(raw, index) {
+        const fallback = makeSession(index + 1);
+        const session = raw && typeof raw === "object" ? raw : {};
+        const notes = Array.isArray(session.notes)
+          ? session.notes.map(note => ({
+              id: String(note.id || uid()),
+              type: NOTE_TYPES[note.type] ? note.type : "knowledge",
+              content: String(note.content || ""),
+              time: String(note.time || ""),
+              createdAt: String(note.createdAt || new Date().toISOString())
+            })).filter(note => note.content.trim())
+          : [];
+        return {
+          ...fallback,
+          ...session,
+          id: String(session.id || fallback.id),
+          sessionNo: String(session.sessionNo || fallback.sessionNo),
+          date: String(session.date || fallback.date),
+          topic: String(session.topic || ""),
+          goal: String(session.goal || ""),
+          tools: String(session.tools || ""),
+          notes,
+          checklist: { ...fallback.checklist, ...(session.checklist || {}) },
+          submission: { ...fallback.submission, ...(session.submission || {}) }
+        };
+      }
+
+      function loadState() {
+        const fallback = {
+          version: 1,
+          currentId: "",
+          settings: {
+            courseName: "人工智能基础操作",
+            studentName: "",
+            term: "",
+            platform: "",
+            theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+          },
+          sessions: [makeSession(1)]
+        };
+        fallback.currentId = fallback.sessions[0].id;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return fallback;
+          }
+          const parsed = JSON.parse(raw);
+          const sessions = Array.isArray(parsed.sessions) && parsed.sessions.length
+            ? parsed.sessions.map(normalizeSession)
+            : fallback.sessions;
+          return {
+            version: 1,
+            currentId: String(parsed.currentId || sessions[0].id),
+            settings: { ...fallback.settings, ...(parsed.settings || {}) },
+            sessions
+          };
+        } catch (error) {
+          storageAvailable = false;
+          return fallback;
+        }
+      }
+
+      function currentSession() {
+        return state.sessions.find(session => session.id === currentId) || state.sessions[0];
+      }
+
+      function persistNow() {
+        state.currentId = currentId;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          storageAvailable = true;
+          els.saveIndicator.textContent = "已自动保存";
+        } catch (error) {
+          storageAvailable = false;
+          els.saveIndicator.textContent = "临时保存";
+        }
+      }
+
+      function saveSoon() {
+        const session = currentSession();
+        if (session) {
+          session.updatedAt = new Date().toISOString();
+        }
+        els.saveIndicator.textContent = "保存中…";
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(persistNow, 220);
+      }
+
+      function showToast(message) {
+        els.toast.textContent = message;
+        els.toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("is-visible"), 2600);
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function formatDate(value) {
+        if (!value) return "未填写日期";
+        const date = new Date(`${value}T00:00:00`);
+        if (Number.isNaN(date.getTime())) return value;
+        return new Intl.DateTimeFormat("zh-CN", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          weekday: "short"
+        }).format(date);
+      }
+
+      function sessionLabel(session) {
+        const value = String(session.sessionNo || "").trim();
+        const numeric = Number(value);
+        if (!value) return "未编号课堂";
+        return `第 ${Number.isFinite(numeric) && numeric > 0 ? numeric : value} 次课`;
+      }
+
+      function displayTitle(session) {
+        const topic = session.topic.trim();
+        return topic ? `${sessionLabel(session)} · ${topic}` : sessionLabel(session);
+      }
+
+      function readyCount(session) {
+        return Object.values(session.checklist).filter(Boolean).length;
+      }
+
+      function renderSessions() {
+        els.sessionList.replaceChildren();
+        const ordered = [...state.sessions].sort((a, b) => {
+          const noA = Number(a.sessionNo) || 0;
+          const noB = Number(b.sessionNo) || 0;
+          return noA - noB;
+        });
+
+        ordered.forEach(session => {
+          const item = document.createElement("div");
+          item.className = `session-item${session.id === currentId ? " is-active" : ""}`;
+
+          const select = document.createElement("button");
+          select.type = "button";
+          select.className = "session-select";
+          select.dataset.sessionId = session.id;
+          select.innerHTML = `
+            <strong>
+              <span class="status-dot${session.checklist.submitted ? " is-ready" : ""}"></span>
+              <span>${escapeHtml(session.topic.trim() || sessionLabel(session))}</span>
+            </strong>
+            <small>
+              <span>${escapeHtml(session.date ? session.date.slice(5) : "未填日期")}</span>
+              <span>${session.notes.length} 条</span>
+            </small>
+          `;
+
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "delete-session";
+          remove.dataset.deleteSession = session.id;
+          remove.setAttribute("aria-label", `删除第 ${session.sessionNo} 次课记录`);
+          remove.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14"/>
+            </svg>
+          `;
+
+          item.append(select, remove);
+          els.sessionList.append(item);
+        });
+
+        els.sessionCount.textContent = String(state.sessions.length);
+        els.totalNoteCount.textContent = String(state.sessions.reduce((sum, session) => sum + session.notes.length, 0));
+        els.submittedCount.textContent = String(state.sessions.filter(session => session.checklist.submitted).length);
+        els.termLabel.textContent = state.settings.term || "";
+      }
+
+      function renderEditor() {
+        const session = currentSession();
+        els.courseEyebrow.textContent = state.settings.courseName || "人工智能基础操作";
+        els.currentTitle.textContent = displayTitle(session);
+        els.currentDate.textContent = formatDate(session.date);
+        els.currentNoteCount.textContent = `${session.notes.length} 条记录`;
+        els.sessionNoInput.value = session.sessionNo;
+        els.dateInput.value = session.date;
+        els.topicInput.value = session.topic;
+        els.goalInput.value = session.goal;
+        els.toolsInput.value = session.tools;
+        if (!session.submission.platform && state.settings.platform) {
+          session.submission.platform = state.settings.platform;
+        }
+        els.platformInput.value = session.submission.platform || "";
+        els.submittedAtInput.value = session.submission.submittedAt;
+        els.receiptInput.value = session.submission.receipt;
+
+        document.querySelectorAll("[data-check]").forEach(input => {
+          input.checked = Boolean(session.checklist[input.dataset.check]);
+        });
+
+        renderNotes();
+        renderProgress();
+      }
+
+      function renderNotes() {
+        const session = currentSession();
+        els.notesList.replaceChildren();
+        els.timelineCount.textContent = `${session.notes.length} 条`;
+
+        if (!session.notes.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-notes";
+          empty.innerHTML = `
+            <div>
+              <strong>从第一条课堂记录开始</strong>
+              <p>写下老师讲到的关键知识、你刚刚完成的操作，或复制一段有效的提示词。</p>
+            </div>
+          `;
+          els.notesList.append(empty);
+          return;
+        }
+
+        session.notes.forEach(note => {
+          const type = NOTE_TYPES[note.type] || NOTE_TYPES.knowledge;
+          const article = document.createElement("article");
+          article.className = "note-item";
+          article.style.setProperty("--note-color", type.color);
+
+          const body = document.createElement("div");
+          body.className = "note-body";
+          body.innerHTML = `
+            <div class="note-meta">
+              <span class="note-type">${type.label}</span>
+              <time class="note-time">${escapeHtml(note.time || "")}</time>
+              <button class="note-delete" type="button" data-delete-note="${note.id}" aria-label="删除这条笔记">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14"/>
+                </svg>
+              </button>
+            </div>
+            <p class="note-content"></p>
+          `;
+          body.querySelector(".note-content").textContent = note.content;
+          article.append(body);
+          els.notesList.append(article);
+        });
+      }
+
+      function renderProgress() {
+        const session = currentSession();
+        const count = readyCount(session);
+        const percent = Math.round(count / 6 * 100);
+        els.readyCount.textContent = String(count);
+        els.progressFill.style.width = `${percent}%`;
+        els.progressTrack.setAttribute("aria-valuenow", String(count));
+
+        let label = "尚未开始";
+        let note = "先补充课堂记录，再逐项整理文件。";
+        if (count > 0 && count < 4) {
+          label = "整理中";
+          note = "继续补齐作品、截图和提交说明。";
+        } else if (count >= 4 && count < 6) {
+          label = "接近完成";
+          note = "检查学习包内容，确认后即可上传。";
+        } else if (count === 6) {
+          label = "已提交";
+          note = "提交信息完整，记得保留回执与最终备份。";
+        }
+        els.readyLabel.textContent = label;
+        els.progressNote.textContent = note;
+      }
+
+      function renderAll() {
+        renderSessions();
+        renderEditor();
+      }
+
+      function selectSession(id) {
+        currentId = id;
+        state.currentId = id;
+        els.packageFiles.value = "";
+        renderSelectedFiles();
+        renderAll();
+        persistNow();
+      }
+
+      function addSession() {
+        const maxNumber = state.sessions.reduce((max, session) => Math.max(max, Number(session.sessionNo) || 0), 0);
+        const session = makeSession(maxNumber + 1);
+        session.submission.platform = state.settings.platform || "";
+        state.sessions.push(session);
+        currentId = session.id;
+        els.packageFiles.value = "";
+        renderSelectedFiles();
+        renderAll();
+        persistNow();
+        els.topicInput.focus();
+      }
+
+      function deleteSession(id) {
+        const session = state.sessions.find(item => item.id === id);
+        if (!session) return;
+        const wasCurrent = id === currentId;
+        if (!window.confirm(`删除“${displayTitle(session)}”及其中的 ${session.notes.length} 条笔记？此操作无法撤销。`)) {
+          return;
+        }
+        state.sessions = state.sessions.filter(item => item.id !== id);
+        if (!state.sessions.length) {
+          state.sessions.push(makeSession(1));
+        }
+        if (wasCurrent) {
+          currentId = state.sessions[0].id;
+        }
+        renderAll();
+        persistNow();
+        showToast("课堂记录已删除");
+      }
+
+      function addNote() {
+        const content = els.quickNoteInput.value.trim();
+        if (!content) {
+          els.quickNoteInput.focus();
+          showToast("先输入一条笔记内容");
+          return;
+        }
+        const session = currentSession();
+        session.notes.push({
+          id: uid(),
+          type: selectedType,
+          content,
+          time: localTimeValue(),
+          createdAt: new Date().toISOString()
+        });
+        els.quickNoteInput.value = "";
+        els.quickNoteInput.style.height = "";
+        renderNotes();
+        renderSessions();
+        renderEditorHeaderOnly();
+        saveSoon();
+        els.quickNoteInput.focus();
+      }
+
+      function renderEditorHeaderOnly() {
+        const session = currentSession();
+        els.currentTitle.textContent = displayTitle(session);
+        els.currentNoteCount.textContent = `${session.notes.length} 条记录`;
+      }
+
+      function bindMetaInput(input, property) {
+        input.addEventListener("input", () => {
+          currentSession()[property] = input.value;
+          renderSessions();
+          renderEditorHeaderOnly();
+          saveSoon();
+        });
+      }
+
+      bindMetaInput(els.sessionNoInput, "sessionNo");
+      bindMetaInput(els.dateInput, "date");
+      bindMetaInput(els.topicInput, "topic");
+      bindMetaInput(els.goalInput, "goal");
+      bindMetaInput(els.toolsInput, "tools");
+
+      els.quickNoteInput.addEventListener("input", () => {
+        els.quickNoteInput.style.height = "auto";
+        els.quickNoteInput.style.height = `${Math.min(els.quickNoteInput.scrollHeight, 230)}px`;
+      });
+
+      els.quickNoteInput.addEventListener("keydown", event => {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+          event.preventDefault();
+          addNote();
+        }
+      });
+
+      els.typeRow.addEventListener("click", event => {
+        const button = event.target.closest("[data-type]");
+        if (!button) return;
+        selectedType = button.dataset.type;
+        els.typeRow.querySelectorAll("[data-type]").forEach(chip => {
+          chip.setAttribute("aria-pressed", String(chip === button));
+        });
+      });
+
+      els.addNoteBtn.addEventListener("click", addNote);
+
+      els.sessionList.addEventListener("click", event => {
+        const deleteButton = event.target.closest("[data-delete-session]");
+        if (deleteButton) {
+          deleteSession(deleteButton.dataset.deleteSession);
+          return;
+        }
+        const selectButton = event.target.closest("[data-session-id]");
+        if (selectButton) {
+          selectSession(selectButton.dataset.sessionId);
+        }
+      });
+
+      els.notesList.addEventListener("click", event => {
+        const button = event.target.closest("[data-delete-note]");
+        if (!button) return;
+        const session = currentSession();
+        session.notes = session.notes.filter(note => note.id !== button.dataset.deleteNote);
+        renderNotes();
+        renderSessions();
+        renderEditorHeaderOnly();
+        saveSoon();
+      });
+
+      document.querySelectorAll("[data-check]").forEach(input => {
+        input.addEventListener("change", () => {
+          const session = currentSession();
+          session.checklist[input.dataset.check] = input.checked;
+          if (input.dataset.check === "submitted" && input.checked && !session.submission.submittedAt) {
+            session.submission.submittedAt = localDateTimeValue();
+            els.submittedAtInput.value = session.submission.submittedAt;
+          }
+          renderSessions();
+          renderProgress();
+          saveSoon();
+        });
+      });
+
+      els.platformInput.addEventListener("input", () => {
+        currentSession().submission.platform = els.platformInput.value;
+        saveSoon();
+      });
+
+      els.submittedAtInput.addEventListener("input", () => {
+        currentSession().submission.submittedAt = els.submittedAtInput.value;
+        saveSoon();
+      });
+
+      els.receiptInput.addEventListener("input", () => {
+        currentSession().submission.receipt = els.receiptInput.value;
+        saveSoon();
+      });
+
+      byId("newSessionBtn").addEventListener("click", addSession);
+
+      byId("settingsBtn").addEventListener("click", () => {
+        els.courseNameSetting.value = state.settings.courseName || "";
+        els.studentNameSetting.value = state.settings.studentName || "";
+        els.termSetting.value = state.settings.term || "";
+        els.platformSetting.value = state.settings.platform || "";
+        els.settingsDialog.showModal();
+      });
+
+      byId("closeSettingsBtn").addEventListener("click", () => els.settingsDialog.close());
+      byId("cancelSettingsBtn").addEventListener("click", () => els.settingsDialog.close());
+
+      els.settingsForm.addEventListener("submit", event => {
+        event.preventDefault();
+        state.settings.courseName = els.courseNameSetting.value.trim() || "人工智能基础操作";
+        state.settings.studentName = els.studentNameSetting.value.trim();
+        state.settings.term = els.termSetting.value.trim();
+        state.settings.platform = els.platformSetting.value.trim();
+        const session = currentSession();
+        if (!session.submission.platform && state.settings.platform) {
+          session.submission.platform = state.settings.platform;
+          els.platformInput.value = state.settings.platform;
+        }
+        document.title = `${state.settings.courseName} · AI 课堂手记`;
+        els.settingsDialog.close();
+        renderAll();
+        persistNow();
+        showToast("课程设置已保存");
+      });
+
+      byId("themeBtn").addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        state.settings.theme = next;
+        persistNow();
+      });
+
+      function renderSelectedFiles() {
+        const files = Array.from(els.packageFiles.files || []);
+        els.selectedFilesList.replaceChildren();
+        if (!files.length) {
+          const li = document.createElement("li");
+          li.textContent = "尚未选择附件";
+          els.selectedFilesList.append(li);
+          return;
+        }
+        files.forEach(file => {
+          const li = document.createElement("li");
+          li.textContent = `${file.name} · ${formatBytes(file.size)}`;
+          li.title = file.name;
+          els.selectedFilesList.append(li);
+        });
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes)) return "";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+      }
+
+      els.packageFiles.addEventListener("change", renderSelectedFiles);
+
+      function sanitizeFilePart(value, fallback = "未命名") {
+        const clean = String(value || "").trim().replace(/[<>:"/\\|?*\u0000-\u001F]/g, "_").replace(/\s+/g, " ").replace(/\.+$/g, "");
+        return clean || fallback;
+      }
+
+      function padSessionNo(value) {
+        const number = Number(value);
+        return Number.isFinite(number) ? String(number).padStart(2, "0") : sanitizeFilePart(value, "00");
+      }
+
+      function sessionMarkdown(session) {
+        const lines = [
+          `# ${displayTitle(session)}`,
+          "",
+          `- 课程：${state.settings.courseName}`,
+          `- 姓名：${state.settings.studentName || "未填写"}`,
+          `- 日期：${session.date || "未填写"}`,
+          `- 本节目标：${session.goal || "未填写"}`,
+          `- 工具与材料：${session.tools || "未填写"}`,
+          "",
+          "## 课堂记录",
+          ""
+        ];
+        if (!session.notes.length) {
+          lines.push("暂无课堂记录。");
+        } else {
+          session.notes.forEach(note => {
+            const type = NOTE_TYPES[note.type]?.label || "知识";
+            const content = note.content.split(/\r?\n/).join("\n  ");
+            lines.push(`- **${note.time || "--:--"} · ${type}**：${content}`);
+          });
+        }
+        lines.push(
+          "",
+          "## 提交准备",
+          "",
+          ...Object.entries(CHECK_LABELS).map(([key, label]) => `- [${session.checklist[key] ? "x" : " "}] ${label}`),
+          "",
+          "## 提交记录",
+          "",
+          `- 提交平台：${session.submission.platform || "未填写"}`,
+          `- 提交时间：${session.submission.submittedAt || "未填写"}`,
+          `- 回执位置：${session.submission.receipt || "未填写"}`
+        );
+        return lines.join("\n");
+      }
+
+      function submissionStatement(session) {
+        const typeSummary = Object.keys(NOTE_TYPES)
+          .map(key => {
+            const count = session.notes.filter(note => note.type === key).length;
+            return count ? `${NOTE_TYPES[key].label} ${count} 条` : "";
+          })
+          .filter(Boolean)
+          .join("；");
+        const noteText = session.notes.map(note => `[${NOTE_TYPES[note.type]?.label || "知识"}] ${note.content}`).join("\n");
+        return [
+          `课程名称：${state.settings.courseName}`,
+          `第 ${session.sessionNo} 次课`,
+          `姓名：${state.settings.studentName || "未填写"}`,
+          `日期：${session.date || "未填写"}`,
+          "",
+          `本次主题：${session.topic || "未填写"}`,
+          `本节目标：${session.goal || "未填写"}`,
+          "",
+          "本次学习内容：",
+          noteText || "暂无课堂记录。",
+          "",
+          `记录概况：${typeSummary || "暂无"}`,
+          `使用工具与材料：${session.tools || "未填写"}`,
+          "",
+          "我对 AI 结果的检查与修改：",
+          "请根据本次实际情况补充事实核对、格式调整和人工修改内容。",
+          "",
+          `提交平台：${session.submission.platform || "未填写"}`,
+          `提交时间：${session.submission.submittedAt || "未填写"}`,
+          `回执位置：${session.submission.receipt || "未填写"}`
+        ].join("\n");
+      }
+
+      function checklistText(session) {
+        return [
+          "本次课提交检查",
+          "",
+          ...Object.entries(CHECK_LABELS).map(([key, label]) => `${session.checklist[key] ? "☑" : "☐"} ${label}`),
+          "",
+          `完成度：${readyCount(session)} / 6`
+        ].join("\n");
+      }
+
+      function packageReadme(session) {
+        return [
+          "AI 课堂学习包",
+          "",
+          `课程：${state.settings.courseName}`,
+          `课次：第 ${session.sessionNo} 次课`,
+          `姓名：${state.settings.studentName || "未填写"}`,
+          `主题：${session.topic || "未填写"}`,
+          `生成时间：${new Date().toLocaleString("zh-CN")}`,
+          "",
+          "文件说明：",
+          "1. 01_课堂笔记.md：本次课堂笔记与提交状态",
+          "2. 02_提交说明.txt：可直接修改后随作业提交",
+          "3. 03_课堂记录.json：课堂记录的结构化备份",
+          "4. 04_检查清单.txt：提交前的完成情况",
+          "5. 附件/：课中选择的作品、截图和素材"
+        ].join("\n");
+      }
+
+      const encoder = new TextEncoder();
+      const CRC_TABLE = (() => {
+        const table = new Uint32Array(256);
+        for (let index = 0; index < 256; index++) {
+          let value = index;
+          for (let bit = 0; bit < 8; bit++) {
+            value = (value >>> 1) ^ (0xEDB88320 & -(value & 1));
+          }
+          table[index] = value >>> 0;
+        }
+        return table;
+      })();
+
+      function crc32Bytes(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let index = 0; index < bytes.length; index++) {
+          crc = CRC_TABLE[(crc ^ bytes[index]) & 0xFF] ^ (crc >>> 8);
+        }
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function setU16(view, offset, value) {
+        view.setUint16(offset, value & 0xFFFF, true);
+      }
+
+      function setU32(view, offset, value) {
+        view.setUint32(offset, value >>> 0, true);
+      }
+
+      function zipDateTime(date = new Date()) {
+        const year = Math.max(1980, date.getFullYear());
+        const dosTime = (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2);
+        const dosDate = ((year - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate();
+        return { dosTime, dosDate };
+      }
+
+      function makeZip(files) {
+        const localChunks = [];
+        const centralChunks = [];
+        let localOffset = 0;
+        const { dosTime, dosDate } = zipDateTime();
+
+        files.forEach(file => {
+          const nameBytes = encoder.encode(file.name.replaceAll("\\", "/"));
+          const data = file.data instanceof Uint8Array ? file.data : new Uint8Array(file.data);
+          const crc = crc32Bytes(data);
+
+          const localHeader = new Uint8Array(30);
+          const localView = new DataView(localHeader.buffer);
+          setU32(localView, 0, 0x04034B50);
+          setU16(localView, 4, 20);
+          setU16(localView, 6, 0x0800);
+          setU16(localView, 8, 0);
+          setU16(localView, 10, dosTime);
+          setU16(localView, 12, dosDate);
+          setU32(localView, 14, crc);
+          setU32(localView, 18, data.length);
+          setU32(localView, 22, data.length);
+          setU16(localView, 26, nameBytes.length);
+          setU16(localView, 28, 0);
+          localChunks.push(localHeader, nameBytes, data);
+
+          const centralHeader = new Uint8Array(46);
+          const centralView = new DataView(centralHeader.buffer);
+          setU32(centralView, 0, 0x02014B50);
+          setU16(centralView, 4, 20);
+          setU16(centralView, 6, 20);
+          setU16(centralView, 8, 0x0800);
+          setU16(centralView, 10, 0);
+          setU16(centralView, 12, dosTime);
+          setU16(centralView, 14, dosDate);
+          setU32(centralView, 16, crc);
+          setU32(centralView, 20, data.length);
+          setU32(centralView, 24, data.length);
+          setU16(centralView, 28, nameBytes.length);
+          setU16(centralView, 30, 0);
+          setU16(centralView, 32, 0);
+          setU16(centralView, 34, 0);
+          setU16(centralView, 36, 0);
+          setU32(centralView, 38, 0);
+          setU32(centralView, 42, localOffset);
+          centralChunks.push(centralHeader, nameBytes);
+
+          localOffset += localHeader.length + nameBytes.length + data.length;
+        });
+
+        const centralSize = centralChunks.reduce((sum, chunk) => sum + chunk.length, 0);
+        const endRecord = new Uint8Array(22);
+        const endView = new DataView(endRecord.buffer);
+        setU32(endView, 0, 0x06054B50);
+        setU16(endView, 4, 0);
+        setU16(endView, 6, 0);
+        setU16(endView, 8, files.length);
+        setU16(endView, 10, files.length);
+        setU32(endView, 12, centralSize);
+        setU32(endView, 16, localOffset);
+        setU16(endView, 20, 0);
+
+        return new Blob([...localChunks, ...centralChunks, endRecord], { type: "application/zip" });
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+      }
+
+      function packageName(session) {
+        const date = session.date || localDateValue();
+        const course = sanitizeFilePart(state.settings.courseName, "人工智能基础操作");
+        const no = padSessionNo(session.sessionNo);
+        const name = sanitizeFilePart(state.settings.studentName, "姓名");
+        return `${date}_${course}_第${no}次课_${name}.zip`;
+      }
+
+      function setExportButtonsBusy(busy) {
+        [byId("exportBtn"), byId("exportInlineBtn")].forEach(button => {
+          button.disabled = busy;
+        });
+      }
+
+      async function exportPackage() {
+        const session = currentSession();
+        if (!session.notes.length && !window.confirm("本次课还没有笔记，仍要生成学习包吗？")) {
+          return;
+        }
+
+        const attachmentFiles = Array.from(els.packageFiles.files || []);
+        const totalBytes = attachmentFiles.reduce((sum, file) => sum + file.size, 0);
+        if (totalBytes > 120 * 1024 * 1024) {
+          showToast("附件总大小超过 120 MB，请先精简截图或视频");
+          return;
+        }
+
+        setExportButtonsBusy(true);
+        showToast("正在整理本次课学习包…");
+        try {
+          const entries = [
+            { name: "00_学习包说明.txt", data: encoder.encode(packageReadme(session)) },
+            { name: "01_课堂笔记.md", data: encoder.encode(sessionMarkdown(session)) },
+            { name: "02_提交说明.txt", data: encoder.encode(submissionStatement(session)) },
+            { name: "03_课堂记录.json", data: encoder.encode(JSON.stringify({ settings: state.settings, session }, null, 2)) },
+            { name: "04_检查清单.txt", data: encoder.encode(checklistText(session)) }
+          ];
+
+          if (!attachmentFiles.length) {
+            entries.push({
+              name: "附件/请放入课堂练习和截图.txt",
+              data: encoder.encode("可将课堂练习成果、操作截图、提示词或素材放入此文件夹后，再次压缩提交。")
+            });
+          } else {
+            for (let index = 0; index < attachmentFiles.length; index++) {
+              const file = attachmentFiles[index];
+              const safeName = sanitizeFilePart(file.name, `附件_${index + 1}`);
+              entries.push({
+                name: `附件/${String(index + 1).padStart(2, "0")}_${safeName}`,
+                data: new Uint8Array(await file.arrayBuffer())
+              });
+            }
+          }
+
+          const zip = makeZip(entries);
+          downloadBlob(zip, packageName(session));
+          showToast(`学习包已生成，包含 ${entries.length} 项内容`);
+        } catch (error) {
+          console.error(error);
+          showToast("打包失败，请刷新页面后重试");
+        } finally {
+          setExportButtonsBusy(false);
+        }
+      }
+
+      byId("exportBtn").addEventListener("click", exportPackage);
+      byId("exportInlineBtn").addEventListener("click", exportPackage);
+
+      byId("backupBtn").addEventListener("click", () => {
+        persistNow();
+        const backup = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
+        downloadBlob(backup, `AI课堂手记_备份_${localDateValue()}.json`);
+        showToast("全部课堂记录已备份");
+      });
+
+      byId("importInput").addEventListener("change", async event => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (!Array.isArray(parsed.sessions) || !parsed.sessions.length) {
+            throw new Error("备份中没有课堂记录");
+          }
+          const sessions = parsed.sessions.map(normalizeSession);
+          state = {
+            version: 1,
+            currentId: sessions[0].id,
+            settings: {
+              ...state.settings,
+              ...(parsed.settings || {})
+            },
+            sessions
+          };
+          currentId = sessions[0].id;
+          applyTheme();
+          renderAll();
+          persistNow();
+          showToast(`已导入 ${sessions.length} 次课堂记录`);
+        } catch (error) {
+          showToast(`导入失败：${error.message || "文件格式不正确"}`);
+        } finally {
+          event.target.value = "";
+        }
+      });
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (error) {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.append(textarea);
+          textarea.select();
+          const copied = document.execCommand("copy");
+          textarea.remove();
+          return copied;
+        }
+      }
+
+      byId("copyStatementBtn").addEventListener("click", async () => {
+        const copied = await copyText(submissionStatement(currentSession()));
+        showToast(copied ? "提交说明已复制" : "复制失败，请使用打印或导出功能");
+      });
+
+      function renderPrintSheet() {
+        const session = currentSession();
+        const noteHtml = session.notes.length
+          ? session.notes.map(note => `
+              <div class="print-note">
+                <small>${escapeHtml(note.time || "--:--")} · ${escapeHtml(NOTE_TYPES[note.type]?.label || "知识")}</small>
+                <p>${escapeHtml(note.content)}</p>
+              </div>
+            `).join("")
+          : "<p>暂无课堂记录。</p>";
+        const checks = Object.entries(CHECK_LABELS)
+          .map(([key, label]) => `<li>${session.checklist[key] ? "☑" : "☐"} ${escapeHtml(label)}</li>`)
+          .join("");
+        els.printSheet.innerHTML = `
+          <h1>${escapeHtml(displayTitle(session))}</h1>
+          <p class="print-subtitle">${escapeHtml(state.settings.courseName)} · ${escapeHtml(state.settings.studentName || "未填写姓名")}</p>
+          <div class="print-meta">
+            <span>日期：${escapeHtml(session.date || "未填写")}</span>
+            <span>本节主题：${escapeHtml(session.topic || "未填写")}</span>
+            <span>本节目标：${escapeHtml(session.goal || "未填写")}</span>
+            <span>工具与材料：${escapeHtml(session.tools || "未填写")}</span>
+          </div>
+          <h2>课堂记录</h2>
+          ${noteHtml}
+          <h2>提交检查</h2>
+          <ul class="print-checks">${checks}</ul>
+          <h2>提交记录</h2>
+          <div class="print-meta">
+            <span>提交平台：${escapeHtml(session.submission.platform || "未填写")}</span>
+            <span>提交时间：${escapeHtml(session.submission.submittedAt || "未填写")}</span>
+            <span>回执位置：${escapeHtml(session.submission.receipt || "未填写")}</span>
+          </div>
+        `;
+      }
+
+      byId("printBtn").addEventListener("click", () => {
+        renderPrintSheet();
+        window.print();
+      });
+
+      function applyTheme() {
+        const theme = state.settings.theme === "dark" ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        const themeButton = byId("themeBtn");
+        themeButton.setAttribute("aria-label", theme === "dark" ? "切换到浅色模式" : "切换到深色模式");
+        themeButton.title = theme === "dark" ? "切换到浅色模式" : "切换到深色模式";
+      }
+
+      const query = new URLSearchParams(window.location.search);
+      if (query.get("theme") === "dark" || query.get("theme") === "light") {
+        state.settings.theme = query.get("theme");
+      }
+      if (query.get("demo") === "1" && !currentSession().notes.length) {
+        const demo = currentSession();
+        demo.topic = demo.topic || "提示词与文件整理";
+        demo.goal = demo.goal || "完成第一次 AI 文本练习，并整理一个可提交的学习包";
+        demo.tools = demo.tools || "课堂 AI 平台、课程示例文件";
+        demo.notes = [
+          {
+            id: uid(),
+            type: "knowledge",
+            content: "提示词至少写清任务、背景、要求和输出格式。信息越具体，结果越容易检查。",
+            time: "09:24",
+            createdAt: new Date().toISOString()
+          },
+          {
+            id: uid(),
+            type: "operation",
+            content: "上传课程示例文件 → 输入总结要求 → 检查遗漏 → 将结果另存为“课堂练习_初稿”。",
+            time: "09:38",
+            createdAt: new Date().toISOString()
+          },
+          {
+            id: uid(),
+            type: "prompt",
+            content: "请根据我提供的课堂材料，整理成 5 条学习笔记。每条包含概念、操作步骤和一个注意事项，不要编造原文没有的信息。",
+            time: "09:46",
+            createdAt: new Date().toISOString()
+          }
+        ];
+        demo.checklist.notes = true;
+        demo.checklist.works = true;
+      }
+
+      document.title = `${state.settings.courseName || "人工智能基础操作"} · AI 课堂手记`;
+      applyTheme();
+      renderSelectedFiles();
+      renderAll();
+      persistNow();
+    })();
+  </script>
+</body>
+</html>
