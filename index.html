@@ -457,6 +457,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-decoration: none;
       gap: 7px;
       min-height: 39px;
       padding: 9px 13px;
@@ -518,6 +519,57 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow);
+    }
+
+    .course-notes {
+      margin-top: 18px;
+      padding: 24px 26px;
+    }
+
+    .course-notes .section-title {
+      margin-bottom: 18px;
+    }
+
+    .course-notes details {
+      border-top: 1px solid var(--border);
+    }
+
+    .course-notes summary {
+      padding: 16px 0;
+      color: var(--teal-strong);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .course-notes article {
+      padding: 0 0 18px;
+      font-size: .91rem;
+      line-height: 1.85;
+    }
+
+    .course-notes article h3 {
+      margin: 16px 0 5px;
+      font-size: .96rem;
+    }
+
+    .course-notes article p {
+      margin: 7px 0;
+    }
+
+    .course-notes article ul {
+      margin: 7px 0;
+      padding-left: 1.4em;
+    }
+
+    .course-notes article li + li {
+      margin-top: 4px;
+    }
+
+    .course-notes code {
+      padding: .1em .3em;
+      background: var(--surface-2);
+      border-radius: 4px;
+      overflow-wrap: anywhere;
     }
 
     .session-header {
@@ -1506,7 +1558,7 @@
     <main class="workspace">
       <header class="topbar">
         <div>
-          <p class="eyebrow" id="courseEyebrow">人工智能基础操作</p>
+          <p class="eyebrow" id="courseEyebrow">人工智能应用</p>
           <h1 id="currentTitle">第 1 次课</h1>
           <p class="topbar-meta">
             <span>
@@ -1524,6 +1576,7 @@
           </p>
         </div>
         <div class="toolbar">
+          <a class="button" href="#courseNotes">课程学习笔记</a>
           <button class="button" id="printBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
@@ -1624,6 +1677,69 @@
           </div>
           <div class="notes-list" id="notesList" aria-live="polite"></div>
         </div>
+      </section>
+      <section class="editor-card course-notes" id="courseNotes" aria-labelledby="courseNotesTitle">
+        <div class="section-title">
+          <div>
+            <h2 id="courseNotesTitle">《人工智能应用》课程学习笔记</h2>
+            <p>公开展示的是学习过程与方法；课堂记录编辑区的数据只保存在当前浏览器。</p>
+          </div>
+        </div>
+
+        <details open>
+          <summary>第一章 · GitHub 注册与使用</summary>
+          <article>
+            <p>我先用 Git 在本地记录文件变化，再用 GitHub 保存和分享项目。Repository 是项目仓库；Commit 是一次有说明的版本快照；Branch 让不同修改可以并行进行；Issue 用来记录问题或任务；Pull Request 用来提出合并修改并接受审查。它们共同解决了“改了什么、为什么改、怎样交付”的问题。</p>
+            <p>实际使用时，我先检查工作区状态，再提交明确的一组改动，最后推送到远程仓库。GitHub Pages 可以把仓库中的静态网页发布为可访问的页面；本项目已采用 <code>main</code> 分支根目录发布。网页源码公开不等于浏览器本地记录公开：本页面的个人课堂记录仍留在各自设备的 <code>localStorage</code> 中。</p>
+            <p>账号认证让我区分了网页登录和命令行授权。设备码授权由浏览器确认，命令行再向 GitHub 换取凭据；通行密钥则利用设备保存的私钥和网站保存的公钥完成登录，不需要把密码交给项目。配置命令行时，我曾遇到网页已确认而凭据获取超时的问题。排查时分别检查网络、代理、授权接口和 <code>gh auth status</code>，连接恢复后才完成授权。提交身份使用 GitHub 隐私邮箱，避免把个人邮箱写进公开提交记录。</p>
+          </article>
+        </details>
+
+        <details>
+          <summary>第二章 · DeepSeek 接入 Codex</summary>
+          <article>
+            <p>这部分学习让我把三个概念分开：大语言模型负责生成与理解文本，API 是程序请求模型服务的接口，Codex 一类编程代理则在获得权限后读取文件、调用工具并执行开发任务。接入第三方模型时，模型服务地址决定请求发往哪里，模型名称决定调用哪个模型，API Key 用于身份验证，环境变量可以避免把密钥直接写进脚本或仓库。</p>
+            <p>我梳理了接入思路和配置项，但没有把 DeepSeek 接入 Codex 记为已完成。此前遇到过文件访问或命令执行权限限制，以及服务地区限制；这些问题需要分别检查代理设置、服务可用范围和 Codex 的授权边界。即使模型接口可以连接，代理对本地文件和命令的操作也仍须符合当前权限设置。</p>
+            <p>私有密钥只应放在受保护的环境变量或本机私有配置中，不写入网页、截图、提交记录或公开示例。分享配置时只保留字段含义和脱敏写法；如果密钥意外入库，应撤销并更换，而不是仅从最新版本删除。</p>
+          </article>
+        </details>
+
+        <details>
+          <summary>第三章 · AI 辅助编程与项目开发</summary>
+          <article>
+            <p>“AI 课堂手记”是我练习需求表达与人工验收的项目。提出需求时，我会写清使用者、已有页面、要增加的功能、不能改变的行为和验收方式。Codex 可以帮助阅读代码、定位入口、提出小范围修改并运行检查；结果仍要由我在浏览器里逐项核对，尤其是已有笔记是否保留、导入导出是否正确、手机页面能否使用。</p>
+            <p>页面由 HTML 表达内容结构，CSS 控制颜色与布局，JavaScript 管理记录、交互和导出。每次课堂记录保存在浏览器的 <code>localStorage</code>，因此它适合本机使用，却不会自动同步到 GitHub Pages。JSON 备份可以在换设备或清理浏览器前导出，再从页面导入；学习包导出会将本次笔记、提交说明、检查清单与选取的附件打成 ZIP。打印按钮使用浏览器的打印功能生成 PDF。</p>
+            <p>我把开发流程理解为：先写可检查的需求，再阅读现有代码，做最小改动，运行功能检查和页面检查，最后用 Git 提交并发布。AI 能缩短查找与改写时间，但提交前仍需检查敏感信息、实际页面和 Git 差异。</p>
+          </article>
+        </details>
+
+        <details>
+          <summary>第四章 · AI 多媒体创作实践</summary>
+          <article>
+            <p>农业科普视频从脚本开始：先确定受众、核心事实和镜头顺序，再让 AI 帮助整理旁白与画面提纲。李振声科学家故事动画是一个持续迭代的练习。我尝试将人物不同年龄阶段的动作、田间场景和科研动作放进程序化动画，并制作过动作测试片和对比片；这不等于整部影片已经完成并通过验收。</p>
+            <p>创作中的实际难点包括人物形态与参考风格不一致、动作衔接、字幕时间轴、配音缺位以及背景音乐和旁白的音量关系。已有工程记录显示，部分人物动作片段完成了渲染测试，正片人物替换和完整成片验收仍是后续工作。字幕需要逐句对照旁白与史实，音乐素材还要核对使用许可后才能用于公开作品。</p>
+            <p>AI 适合生成脚本草案、分镜候选和技术实现建议；人物事迹、年代、字幕和音视频同步必须人工核查。测试片能够验证局部动作，不能替代对完整作品的观看和校对。</p>
+          </article>
+        </details>
+
+        <details>
+          <summary>第五章 · 人工智能在农业科研中的应用</summary>
+          <article>
+            <h3>案例一：柑橘叶片图像与养分诊断</h3>
+            <p>我从图像数据检查和预处理入手，学习标签、原图、区域图之间的关系，并关注重复样本、采样来源与人工图像审核。模型学习涉及 ResNet18 和迁移学习，也包括用 HSI 颜色空间描述颜色、用 GLCM 灰度共生矩阵描述纹理，再将颜色与纹理特征用于 SVM 分类或特征融合。训练集、验证集、测试集的划分必须先考虑同一叶片或同一来源的关联，避免数据泄漏让评价显得过于乐观。</p>
+            <p>对照实验和消融实验帮助判断不同特征或模块的作用；准确率等指标需要结合各类别表现和数据划分解释。这些内容在此作为学习的方法框架记录，不展示未发表的模型结果、原始图像或尚未验证的改进结论。</p>
+            <h3>案例二：土壤光谱与全氮反演</h3>
+            <p>在土壤光谱学习中，我配置 Python 科研环境，练习用 NumPy 处理数组、Pandas 读取表格、Matplotlib 查看曲线，并对真实光谱数据进行波段范围、缺失值和描述性统计检查。全氮反演的基本思路是从光谱变化与实测全氮之间建立可检验的关系，再用独立数据评价模型。当前公开笔记只介绍数据检查和方法认识，不公开原始数据、具体实验结果或潜在核心方案。</p>
+          </article>
+        </details>
+
+        <details>
+          <summary>第六章 · AI 辅助科研与文献阅读</summary>
+          <article>
+            <p>使用 Deep Research 梳理研究问题时，我把它当作形成检索词、拆解概念和发现证据缺口的辅助工具。随后仍需回到论文原文或出版平台核对作者、题目、年份、方法与结论。检索结果的数量不代表证据质量，文献是否与研究问题直接相关、样本与方法是否适用，以及结论的适用范围，都要逐篇判断。</p>
+            <p>我练习把文献按问题、方法、数据和主要限制做摘录，并保留来源链接，便于回查。写综述前先明确纳入范围和筛选理由，再比较研究之间的一致与分歧；不能只把 AI 生成的摘要连在一起，也不能把未读原文的内容写成自己核实过的事实。涉及未发表数据时，优先使用公开资料做工具练习。</p>
+          </article>
+        </details>
       </section>
     </main>
 
@@ -1927,7 +2043,7 @@
           version: 1,
           currentId: "",
           settings: {
-            courseName: "人工智能基础操作",
+            courseName: "人工智能应用",
             studentName: "",
             term: "",
             platform: "",
@@ -2077,7 +2193,7 @@
 
       function renderEditor() {
         const session = currentSession();
-        els.courseEyebrow.textContent = state.settings.courseName || "人工智能基础操作";
+        els.courseEyebrow.textContent = state.settings.courseName || "人工智能应用";
         els.currentTitle.textContent = displayTitle(session);
         els.currentDate.textContent = formatDate(session.date);
         els.currentNoteCount.textContent = `${session.notes.length} 条记录`;
@@ -2350,7 +2466,7 @@
 
       els.settingsForm.addEventListener("submit", event => {
         event.preventDefault();
-        state.settings.courseName = els.courseNameSetting.value.trim() || "人工智能基础操作";
+        state.settings.courseName = els.courseNameSetting.value.trim() || "人工智能应用";
         state.settings.studentName = els.studentNameSetting.value.trim();
         state.settings.term = els.termSetting.value.trim();
         state.settings.platform = els.platformSetting.value.trim();
@@ -2622,7 +2738,7 @@
 
       function packageName(session) {
         const date = session.date || localDateValue();
-        const course = sanitizeFilePart(state.settings.courseName, "人工智能基础操作");
+        const course = sanitizeFilePart(state.settings.courseName, "人工智能应用");
         const no = padSessionNo(session.sessionNo);
         const name = sanitizeFilePart(state.settings.studentName, "姓名");
         return `${date}_${course}_第${no}次课_${name}.zip`;
@@ -2832,7 +2948,7 @@
         demo.checklist.works = true;
       }
 
-      document.title = `${state.settings.courseName || "人工智能基础操作"} · AI 课堂手记`;
+      document.title = `${state.settings.courseName || "人工智能应用"} · AI 课堂手记`;
       applyTheme();
       renderSelectedFiles();
       renderAll();
